@@ -21,7 +21,7 @@ Installs a standard [Renovate](https://docs.renovatebot.com/) configuration for 
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | `managers`            | Renovate managers to enable; merged with existing `enabledManagers` when present. Configuring `nix` also opts into its beta manager. | `github-actions` |
 | `extends`             | Additional Renovate presets; merged with existing presets, `config:recommended`, and `:enableVulnerabilityAlerts`.                   | none             |
-| `dependencyDashboard` | Whether to enable Renovate's dependency dashboard                                                                                    | `true`           |
+| `dependencyDashboard` | Whether to enable Renovate's dependency dashboard, or an object of its options                                                       | `true`           |
 | `labels`              | Labels to apply to Renovate PRs                                                                                                      | `automation`     |
 | `schedule`            | Renovate schedule for routine branch creation.                                                                                       | `* 0-6 * * 2`    |
 | `customManagers`      | Additional Renovate custom managers, such as regex. Adds `custom.regex` to `enabledManagers` automatically.                          | none             |

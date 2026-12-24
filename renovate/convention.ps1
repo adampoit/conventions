@@ -43,12 +43,19 @@ if ($settings -and $settings.PSObject.Properties['extends']) {
 }
 $extends = @($extends | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } | Select-Object -Unique)
 
-$dependencyDashboard = $true
-if ($existingConfig -and $existingConfig.PSObject.Properties['dependencyDashboard']) {
-	$dependencyDashboard = [bool] $existingConfig.dependencyDashboard
-}
-if ($settings -and $settings.PSObject.Properties['dependencyDashboard']) {
-	$dependencyDashboard = [bool] $settings.dependencyDashboard
+$dependencyDashboard = [ordered] @{ enabled = $true }
+foreach ($source in @($existingConfig, $settings)) {
+	if (-not $source -or -not $source.PSObject.Properties['dependencyDashboard']) {
+		continue
+	}
+	# Renovate used a boolean here before it became an object.
+	if ($source.dependencyDashboard -is [System.Management.Automation.PSCustomObject]) {
+		foreach ($property in $source.dependencyDashboard.PSObject.Properties) {
+			$dependencyDashboard[$property.Name] = $property.Value
+		}
+	} else {
+		$dependencyDashboard.enabled = [bool] $source.dependencyDashboard
+	}
 }
 
 $labels = @('automation')
