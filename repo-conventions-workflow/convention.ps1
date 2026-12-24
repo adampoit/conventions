@@ -9,6 +9,7 @@ $existingWorkflowContent = $null
 $existingMinute = $null
 $checkoutAction = 'actions/checkout@v7'
 $setupDotnetAction = 'actions/setup-dotnet@v6'
+$dotnetVersion = '11.0.x'
 if (Test-Path -LiteralPath $workflowPath) {
 	$existingWorkflowContent = Get-Content -LiteralPath $workflowPath -Raw
 	if ($existingWorkflowContent -match '(?m)^\s+- cron: [''"\"](?<minute>([0-9]|[1-5][0-9])) 9 \* \* 1-5[''"\"]\r?$') {
@@ -19,6 +20,9 @@ if (Test-Path -LiteralPath $workflowPath) {
 	}
 	if ($existingWorkflowContent -match '(?m)^\s+uses: (?<action>actions/setup-dotnet@\S+)\r?$') {
 		$setupDotnetAction = $Matches.action
+	}
+	if ($existingWorkflowContent -match '(?m)^\s+dotnet-version: [''"]?(?<version>\d[\w.-]*)[''"]?\r?$') {
+		$dotnetVersion = $Matches.version
 	}
 }
 
@@ -61,12 +65,13 @@ jobs:
       - name: Checkout
         uses: $checkoutAction
         with:
+          fetch-depth: 0
           token: `${{ steps.not-adam.outputs.token }}
 
       - name: Setup .NET
         uses: $setupDotnetAction
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: $dotnetVersion
 
       - name: Add requested conventions
         if: `${{ github.event_name == 'workflow_dispatch' && inputs.conventions != '' }}

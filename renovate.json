@@ -26,6 +26,14 @@
       ],
       "datasourceTemplate": "github-tags",
       "versioningTemplate": "regex:^v(?<major>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^repo-conventions-workflow\\/convention\\.ps1$/"],
+      "matchStrings": ["(?m)^\\$dotnetVersion = '(?<currentValue>[^'\\s]+)'"],
+      "depNameTemplate": "dotnet-sdk",
+      "datasourceTemplate": "dotnet-version",
+      "versioningTemplate": "npm"
     }
   ]
 }
