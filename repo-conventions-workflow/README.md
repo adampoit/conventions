@@ -10,6 +10,7 @@ Creates `.github/workflows/repo-conventions.yml` with:
 - `workflow_dispatch` trigger with an optional `conventions` input to add new conventions on demand.
 - Runs RepoConventions directly with `dnx repo-conventions apply --open-pr`.
 - Checks out full history so RepoConventions can compare against an existing convention PR branch.
+- Adds `[skip review]` to each commit message, so Mira doesn't review generated changes again in every repository.
 - Uses the [`not-adam`](https://github.com/adampoit/not-adam) GitHub App for checkout and GitHub CLI authentication, so convention PRs can trigger other workflows.
 
 ## Required configuration
