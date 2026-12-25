@@ -77,7 +77,10 @@ jobs:
         if: `${{ github.event_name == 'workflow_dispatch' && inputs.conventions != '' }}
         env:
           GH_TOKEN: `${{ steps.not-adam.outputs.token }}
-        run: dnx repo-conventions add `${{ inputs.conventions }} --commit
+          CONVENTIONS: `${{ inputs.conventions }}
+        run: |
+          read -ra conventions <<< "`$CONVENTIONS"
+          dnx repo-conventions add "`${conventions[@]}" --commit
 
       - name: Apply conventions
         env:
